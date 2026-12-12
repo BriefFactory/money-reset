@@ -1,0 +1,206 @@
+{
+ "debt": {
+  "min": {
+   "months": 114,
+   "interest": 13958.04,
+   "paid": 53248.04,
+   "firstCleared": 24
+  },
+  "snowball": {
+   "months": 40,
+   "interest": 5499.51,
+   "paid": 44789.51,
+   "firstCleared": 4
+  },
+  "avalanche": {
+   "months": 40,
+   "interest": 5089.19,
+   "paid": 44379.19,
+   "firstCleared": 4
+  }
+ },
+ "pay": [
+  {
+   "date": "2027-01-08",
+   "amount": 1950,
+   "due": 500,
+   "left": 1450,
+   "flag": false
+  },
+  {
+   "date": "2027-01-22",
+   "amount": 1950,
+   "due": 1705,
+   "left": 245,
+   "flag": false
+  },
+  {
+   "date": "2027-02-05",
+   "amount": 1950,
+   "due": 550,
+   "left": 1400,
+   "flag": false
+  },
+  {
+   "date": "2027-02-19",
+   "amount": 1950,
+   "due": 1775,
+   "left": 175,
+   "flag": false
+  },
+  {
+   "date": "2027-03-05",
+   "amount": 1950,
+   "due": 550,
+   "left": 1400,
+   "flag": false
+  },
+  {
+   "date": "2027-03-19",
+   "amount": 1950,
+   "due": 1745,
+   "left": 205,
+   "flag": false
+  },
+  {
+   "date": "2027-04-02",
+   "amount": 1950,
+   "due": 535,
+   "left": 1415,
+   "flag": true
+  },
+  {
+   "date": "2027-04-16",
+   "amount": 1950,
+   "due": 240,
+   "left": 1710,
+   "flag": true
+  },
+  {
+   "date": "2027-04-30",
+   "amount": 1950,
+   "due": 1875,
+   "left": 75,
+   "flag": true
+  },
+  {
+   "date": "2027-05-14",
+   "amount": 1950,
+   "due": 450,
+   "left": 1500,
+   "flag": false
+  },
+  {
+   "date": "2027-05-28",
+   "amount": 1950,
+   "due": 1765,
+   "left": 185,
+   "flag": false
+  },
+  {
+   "date": "2027-06-11",
+   "amount": 1950,
+   "due": 560,
+   "left": 1390,
+   "flag": false
+  },
+  {
+   "date": "2027-06-25",
+   "amount": 1950,
+   "due": 1765,
+   "left": 185,
+   "flag": false
+  },
+  {
+   "date": "2027-07-09",
+   "amount": 1950,
+   "due": 560,
+   "left": 1390,
+   "flag": false
+  },
+  {
+   "date": "2027-07-23",
+   "amount": 1950,
+   "due": 1700,
+   "left": 250,
+   "flag": false
+  },
+  {
+   "date": "2027-08-06",
+   "amount": 1950,
+   "due": 430,
+   "left": 1520,
+   "flag": false
+  },
+  {
+   "date": "2027-08-20",
+   "amount": 1950,
+   "due": 1745,
+   "left": 205,
+   "flag": false
+  },
+  {
+   "date": "2027-09-03",
+   "amount": 1950,
+   "due": 535,
+   "left": 1415,
+   "flag": false
+  },
+  {
+   "date": "2027-09-17",
+   "amount": 1950,
+   "due": 240,
+   "left": 1710,
+   "flag": false
+  },
+  {
+   "date": "2027-10-01",
+   "amount": 1950,
+   "due": 1875,
+   "left": 75,
+   "flag": true
+  },
+  {
+   "date": "2027-10-15",
+   "amount": 1950,
+   "due": 450,
+   "left": 1500,
+   "flag": true
+  },
+  {
+   "date": "2027-10-29",
+   "amount": 1950,
+   "due": 1765,
+   "left": 185,
+   "flag": true
+  },
+  {
+   "date": "2027-11-12",
+   "amount": 1950,
+   "due": 560,
+   "left": 1390,
+   "flag": false
+  },
+  {
+   "date": "2027-11-26",
+   "amount": 1950,
+   "due": 1765,
+   "left": 185,
+   "flag": false
+  },
+  {
+   "date": "2027-12-10",
+   "amount": 1950,
+   "due": 560,
+   "left": 1390,
+   "flag": false
+  },
+  {
+   "date": "2027-12-24",
+   "amount": 1950,
+   "due": 1700,
+   "left": 250,
+   "flag": false
+  }
+ ]
+}
