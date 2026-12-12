@@ -101,6 +101,9 @@ td.neg { background: var(--coral-l); }
 .btn:hover { background: var(--coral-d); border-color: var(--coral-d); }
 .btn.alt { background: transparent; border-color: var(--cream); color: var(--cream); }
 .btn.alt:hover { background: var(--cream); color: var(--teal); }
+.cta .free-line { margin: 18px 0 0; color: #E3EEF0; font-size: 14px; }
+.cta .free-link { color: var(--cream); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #F2CC8F; text-decoration-thickness: 2px; }
+.cta .free-link:hover { color: #F2CC8F; }
 .cta small { display: block; margin-top: 14px; color: #BFD3D8; font-size: 12px; }
 .linkbtn { appearance: none; background: none; border: 0; padding: 0; font: 500 14px var(--sans); color: var(--teal2); text-decoration: underline; cursor: pointer; }
 
