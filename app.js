@@ -177,7 +177,7 @@
       if (sn.months === av.months) text += ' Both finish in ' + pl(sn.months, 'month') + '.';
       else text += ' ' + (av.months < sn.months ? 'Avalanche' : 'Snowball') + ' also finishes ' + pl(Math.abs(sn.months - av.months), 'month') + ' sooner.';
     }
-    text += ' Your first debt is cleared in month ' + sn.firstCleared + ' with Snowball and month ' + av.firstCleared + ' with Avalanche. Pick the one you will actually stick with. Extra money each month is what makes both work.';
+    text += ' Your first debt is cleared in month ' + sn.firstCleared + ' with Snowball and month ' + av.firstCleared + ' with Avalanche. Pick the one you will stick with. Extra money each month shortens both plans.';
     var lead = '';
     var pick = best === 'snowball' ? sn : av;
     if (pick.months !== null && mn.months !== null && s.extra > 0) {
