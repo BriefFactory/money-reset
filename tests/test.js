@@ -66,6 +66,13 @@ check('monthly paychecks', m.count, 12);
 check('monthly clamps to Feb 28', m.rows[1].date.toISOString().slice(0, 10), '2027-02-28');
 check('empty debts handled', E.debtPlan([], opts).empty, true);
 check('round2 half away from zero', E.round2(1.005), 1.01);
+check('round2 accepts exponent notation', E.round2(1e15), 1e15);
+check('round2 accepts a large finite value', E.round2(1e200), 1e200);
+const negative = E.debtPlan([{name:'Invalid terms',balance:100,apr:-0.1,min:-50}], opts);
+check('negative APR cannot credit interest', negative.debts[0].apr, 0);
+check('negative minimum cannot create negative payments', negative.debts[0].min, 0);
+check('unpaid debt stays capped', negative.min.months, null);
+check('incomplete baseline cannot claim total interest savings', negative.snowball.interestSaved, null);
 
 if (failures) { console.log('\n' + failures + ' check(s) FAILED'); process.exit(1); }
 console.log('\nAll checks passed');

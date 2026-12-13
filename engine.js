@@ -12,8 +12,11 @@
   function round2(x) {
     var a = Math.abs(x);
     if (a < 1e-6) return 0;
-    var r = Math.round(Number(a.toPrecision(15) + 'e2'));
-    return (x < 0 ? -1 : 1) * Number(r + 'e-2');
+    var parts = a.toPrecision(15).split('e');
+    var scaled = Number(parts[0] + 'e' + (Number(parts[1] || 0) + 2));
+    if (!Number.isFinite(scaled)) return x;
+    var r = String(Math.round(scaled)).split('e');
+    return (x < 0 ? -1 : 1) * Number(r[0] + 'e' + (Number(r[1] || 0) - 2));
   }
   function num(v) { v = Number(v); return isFinite(v) ? v : 0; }
 
@@ -23,7 +26,7 @@
     for (var i = 0; i < list.length; i++) {
       var d = list[i];
       var bal = num(d.balance);
-      if (bal > 0) out.push({ name: d.name || ('Debt ' + (i + 1)), balance: bal, apr: num(d.apr), min: num(d.min) });
+      if (bal > 0) out.push({ name: d.name || ('Debt ' + (i + 1)), balance: bal, apr: Math.max(0, num(d.apr)), min: Math.max(0, num(d.min)) });
     }
     return out.slice(0, 10);
   }
@@ -117,7 +120,7 @@
     ['min', 'snowball', 'avalanche'].forEach(function (key) {
       var r = res[key];
       r.freeDate = (r.months && r.months > 0) ? addMonths(o.start, r.months - 1) : null;
-      r.interestSaved = key === 'min' ? null : round2(res.min.interest - r.interest);
+      r.interestSaved = key === 'min' || res.min.capped || r.capped ? null : round2(res.min.interest - r.interest);
       r.monthsSaved = (key !== 'min' && res.min.months !== null && r.months !== null) ? res.min.months - r.months : null;
     });
     res.warnings = debts.map(function (d) {

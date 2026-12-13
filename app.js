@@ -152,7 +152,8 @@
       var bal = parseFloat(d.balance) || 0, text = '';
       if (bal > 0) {
         var mn = parseFloat(d.min) || 0, apr = (parseFloat(d.apr) || 0) / 100;
-        if (mn <= 0) text = 'Add a minimum payment for this debt.';
+        if (mn < 0 || apr < 0) text = 'APR and minimum payment must be zero or more.';
+        else if (mn <= 0) text = 'Add a minimum payment for this debt.';
         else if (mn <= bal * apr / 12) text = 'This minimum does not cover the monthly interest, so the balance would never fall without extra payments.';
       }
       w.hidden = !text; w.textContent = text;
@@ -163,21 +164,26 @@
       return;
     }
     var s = plan.summary, mn = plan.min, sn = plan.snowball, av = plan.avalanche;
-    var best = av.interest < sn.interest ? 'avalanche' : (sn.interest < av.interest ? 'snowball' : '');
+    var best = sn.capped || av.capped ? '' : (av.interest < sn.interest ? 'avalanche' : (sn.interest < av.interest ? 'snowball' : ''));
     var tableRows = [['Minimums only', mn, ''], ['Snowball (smallest balance first)', sn, 'snowball'], ['Avalanche (highest APR first)', av, 'avalanche']].map(function (x) {
       var r = x[1], isMin = x[2] === '';
       return '<tr class="' + (best && x[2] === best ? 'best' : '') + '"><td>' + x[0] + '</td><td>' + dateCell(r) + '</td><td>' + monthsCell(r) + '</td><td>' + m0(r.interest) + '</td><td>' + m0(r.paid) + '</td><td>' +
-        (isMin ? 'n/a' : m0(r.interestSaved)) + '</td><td>' + (isMin || r.monthsSaved === null ? 'n/a' : r.monthsSaved) + '</td></tr>';
+        (r.interestSaved === null ? 'n/a' : m0(r.interestSaved)) + '</td><td>' + (isMin || r.monthsSaved === null ? 'n/a' : r.monthsSaved) + '</td></tr>';
     }).join('');
     var text = '';
-    if (sn.interest === av.interest) text = 'Snowball and Avalanche cost the same here, so choose Snowball for the quickest wins.';
+    if (sn.capped || av.capped) text = 'One or both plans extend beyond the 120-month estimate. Total payoff cost cannot yet be compared.';
+    else if (sn.interest === av.interest) text = 'Snowball and Avalanche have the same estimated interest cost.';
     else if (av.interest < sn.interest) text = 'Avalanche saves you ' + m0(sn.interest - av.interest) + ' in interest compared with Snowball.';
     else text = 'Snowball is a touch cheaper here, by ' + m0(av.interest - sn.interest) + '.';
     if (sn.months !== null && av.months !== null) {
       if (sn.months === av.months) text += ' Both finish in ' + pl(sn.months, 'month') + '.';
       else text += ' ' + (av.months < sn.months ? 'Avalanche' : 'Snowball') + ' also finishes ' + pl(Math.abs(sn.months - av.months), 'month') + ' sooner.';
     }
-    text += ' Your first debt is cleared in month ' + sn.firstCleared + ' with Snowball and month ' + av.firstCleared + ' with Avalanche. Pick the one you will stick with. Extra money each month shortens both plans.';
+    if (sn.firstCleared !== null && av.firstCleared !== null) {
+      text += ' Your first debt is cleared in month ' + sn.firstCleared + ' with Snowball and month ' + av.firstCleared + ' with Avalanche.';
+    } else {
+      text += ' At least one strategy does not clear a debt within the 120-month estimate.';
+    }
     var lead = '';
     var pick = best === 'snowball' ? sn : av;
     if (pick.months !== null && mn.months !== null && s.extra > 0) {

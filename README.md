@@ -20,6 +20,15 @@ The engine in `engine.js` follows the same rules as the Brief Factory Debt Payof
 
 ## Tests
 
+Requires Node.js 18 or newer. No package installation is needed. To view the
+site locally, run `python -m http.server 4185 --bind 127.0.0.1` from this folder
+and open http://127.0.0.1:4185/.
+
+`tests/browser.cjs` is an additional browser check requiring Playwright 1.62.1
+and its Chromium. It intercepts all requests and writes screenshots under
+`browser-results/` unless `REVIEW_OUTPUT` selects another folder. It does not
+contact the public website or Payhip.
+
 ```
 node tests/test.js
 ```
@@ -33,6 +42,11 @@ The example data must produce exactly:
 | Avalanche | 40 | $5,089.19 |
 
 `tests/reference.json` holds values read from the example spreadsheets (including all 26 biweekly paychecks), so the engine is also checked against the spreadsheets themselves. `tests/make_reference.py` regenerates it.
+
+The reference fixture is retained unchanged. Regenerating it needs the original
+workbooks and openpyxl; neither is needed to run the existing checks. The source
+and artwork have no open-source grant. Bundled font attribution is in
+`fonts/OFL.txt`.
 
 ## Files
 
