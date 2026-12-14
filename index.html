@@ -1,121 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Debt Payoff and 2027 Paycheck Calculators | Brief Factory</title>
-<meta name="description" content="Free calculators from Brief Factory. Compare minimums only, Snowball and Avalanche to find your debt-free date, then see which months of 2027 bring an extra paycheck. Runs in your browser.">
-<meta property="og:title" content="Free Debt Payoff and 2027 Paycheck Calculators | Brief Factory">
-<meta property="og:description" content="Find your debt-free date with Snowball vs. Avalanche, and spot your extra paycheck months in 2027. Free, private, runs in your browser.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://brieffactory.github.io/money-reset/">
-<meta property="og:image" content="https://brieffactory.github.io/money-reset/img/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-<link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512.png">
-<link rel="preload" href="fonts/DMSerifDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
+<title>Money Reset calculator has moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://brieffactory.com/money-reset/">
+<meta http-equiv="refresh" content="0; url=https://brieffactory.com/money-reset/">
+<script>location.replace("https://brieffactory.com/money-reset/" + location.search + location.hash);</script>
 </head>
 <body>
-<header class="site">
-  <div class="wrap">
-    <a href="./" aria-label="Brief Factory home"><img src="img/logo-lockup.png" alt="Brief Factory" width="168" height="36"></a>
-    <a class="shop" href="https://payhip.com/BriefFactory?ref=calc" target="_blank" rel="noopener">Shop planners</a>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="hero">
-    <h1>Simple tools for a fresh money start</h1>
-    <p>Two free calculators from Brief Factory. Find your debt-free date, then see which months of 2027 bring you an extra paycheck. Everything runs in your browser. Nothing you type is saved or sent anywhere.</p>
-  </section>
-
-  <div class="tabs" role="tablist" aria-label="Calculators">
-    <button class="tab" role="tab" id="tab-debt" aria-controls="panel-debt" aria-selected="true">Debt payoff calculator</button>
-    <button class="tab" role="tab" id="tab-pay" aria-controls="panel-pay" aria-selected="false" tabindex="-1">2027 paycheck calendar</button>
-  </div>
-
-  <!-- DEBT -->
-  <section class="panel" id="panel-debt" role="tabpanel" aria-labelledby="tab-debt">
-    <div class="card">
-      <h2>Your debts</h2>
-      <p class="sub">The example below is already filled in. Replace it with your own numbers. Up to 10 debts.</p>
-      <div class="settings">
-        <label class="field"><span>Extra payment per month</span><input id="extra" type="number" inputmode="decimal" min="0" step="any" value="300"><em class="hint">On top of all minimums</em></label>
-        <label class="field"><span>First payment month</span><select id="start"></select><em class="hint">When your plan begins</em></label>
-        <label class="field"><span>One-time windfall (optional)</span><input id="windfall" type="number" inputmode="decimal" min="0" step="any" value="1000"><em class="hint">Tax refund, bonus, side income</em></label>
-        <label class="field"><span>Windfall arrives in month #</span><input id="windfallMonth" type="number" inputmode="numeric" min="1" max="120" step="1" value="4"><em class="hint">1 is your first payment month</em></label>
-      </div>
-      <div class="debt-head" aria-hidden="true"><div>Debt name</div><div>Balance ($)</div><div>APR (%)</div><div>Minimum ($)</div><div></div></div>
-      <div id="debts"></div>
-      <div class="actions">
-        <button class="btn-quiet" id="addDebt" type="button">Add a debt</button>
-        <button class="btn-quiet" id="resetDebts" type="button">Reset to example</button>
-        <button class="btn-quiet" id="clearDebts" type="button">Clear all</button>
-      </div>
-    </div>
-
-    <div class="card" id="debtResults" aria-live="polite"></div>
-
-    <div class="cta">
-      <h2>Want the full plan in a spreadsheet?</h2>
-      <p>The Debt Payoff Planner adds a month-by-month payment schedule, payoff order, a planned vs. actual progress tracker and room for 10 debts. Works in Google Sheets and Excel.</p>
-      <div class="row">
-        <a class="btn" href="https://payhip.com/b/rl4v6?ref=calc" target="_blank" rel="noopener">Get the Debt Payoff Planner, $9</a>
-        <a class="btn alt" href="https://payhip.com/b/OTVp0?ref=calc" target="_blank" rel="noopener">Get both planners, $16</a>
-      </div>
-      <p class="free-line">Not ready to buy? <a class="free-link" href="https://payhip.com/b/18GRw?ref=calc" target="_blank" rel="noopener">Get the free mini sheet</a>, a 3-debt starter version.</p>
-      <small>Instant download. The bundle pairs the Debt Payoff Planner with the 2027 Budget Planner and saves $5.</small>
-    </div>
-  </section>
-
-  <!-- PAYCHECK -->
-  <section class="panel" id="panel-pay" role="tabpanel" aria-labelledby="tab-pay" hidden>
-    <div class="card">
-      <h2>Your 2027 paychecks</h2>
-      <p class="sub">Some years, two months hold three biweekly paychecks (or five weekly ones). Enter your pay and your bills to see where they land and what each paycheck has left.</p>
-      <div class="settings">
-        <label class="field"><span>Pay frequency</span>
-          <select id="freq"><option>Biweekly</option><option>Weekly</option><option>Semi-monthly</option><option>Monthly</option></select>
-          <em class="hint" id="freqHint"></em></label>
-        <label class="field"><span>Take-home pay per paycheck ($)</span><input id="amount" type="number" inputmode="decimal" min="0" step="any" value="1950"><em class="hint">After taxes</em></label>
-        <label class="field"><span>A payday date</span><input id="first" type="date" value="2027-01-08"><em class="hint" id="firstHint">Any payday works. We line up all of 2027 from it.</em></label>
-        <div class="field"><span>Bills per month</span><div class="kpi" style="padding:9px 12px"><div class="v" id="billsTotal" style="font-size:22px">$0</div></div></div>
-      </div>
-      <h3>Your bills</h3>
-      <div class="bills">
-        <div class="bill-head" aria-hidden="true"><div>Bill</div><div>Amount ($)</div><div>Due day (1 to 31)</div><div></div></div>
-        <div id="bills"></div>
-      </div>
-      <div class="actions">
-        <button class="btn-quiet" id="addBill" type="button">Add a bill</button>
-        <button class="btn-quiet" id="resetBills" type="button">Reset to example</button>
-        <button class="btn-quiet" id="clearBills" type="button">Clear all</button>
-      </div>
-    </div>
-
-    <div class="card" id="payResults" aria-live="polite"></div>
-
-    <div class="cta">
-      <h2>Plan every paycheck of 2027</h2>
-      <p>The 2027 Budget Planner links this paycheck view to a monthly dashboard, an annual overview, a bills tracker and savings goals with projected finish dates. Works in Google Sheets and Excel.</p>
-      <div class="row">
-        <a class="btn" href="https://payhip.com/b/I5tEr?ref=calc" target="_blank" rel="noopener">Get the 2027 Budget Planner, $12</a>
-        <a class="btn alt" href="https://payhip.com/b/OTVp0?ref=calc" target="_blank" rel="noopener">Get both planners, $16</a>
-      </div>
-      <small>Instant download. The bundle adds the Debt Payoff Planner and saves $5.</small>
-    </div>
-  </section>
-</main>
-
-<footer class="site">
-  <div class="wrap">
-    <p><strong>Brief Factory</strong> makes simple, good-looking spreadsheet planners. <a href="https://payhip.com/BriefFactory?ref=calc" target="_blank" rel="noopener">Browse the shop</a>.</p>
-    <p>These calculators give estimates only and are not financial advice. They assume fixed monthly minimums and interest of APR divided by 12 each month. Actual charges depend on the lender's method, fees and payment dates. Debts are modeled for up to 10 years.</p>
-  </div>
-</footer>
-
-<script src="engine.js"></script>
-<script src="app.js"></script>
+<p>The calculator now lives at <a href="https://brieffactory.com/money-reset/">brieffactory.com/money-reset</a>.</p>
 </body>
 </html>

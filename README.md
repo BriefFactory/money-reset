@@ -5,7 +5,7 @@ Free, private calculators from [Brief Factory](https://payhip.com/BriefFactory):
 - **Debt payoff calculator**: compares minimums only, Snowball and Avalanche, with a debt-free date, total interest, a balance chart and the payoff order.
 - **2027 paycheck calendar**: lists every 2027 paycheck, the bills due before the next one, what is left, and flags extra paycheck months.
 
-Live site: https://brieffactory.github.io/money-reset/
+Live site: https://brieffactory.com/money-reset/
 
 Everything runs in the browser. There is no backend, no tracking and nothing is stored or sent.
 
